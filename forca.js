@@ -44,11 +44,11 @@ btnJogar.addEventListener("click", () => {
         erros++
         mostrarParte()
 
-        if (erros === partes.length) {
+        if (erros+1 === partes.length) {
             alert("Você perdeu! A palavra era: " + palavraSorteada)
         }
     }
-    if(acertos === palavraSorteada.length+1){
+    if(acertos === palavraSorteada.length){
         alert("Parabéns, você venceu!")
     }
     input.value = ""
@@ -57,6 +57,6 @@ let erros = -1
 const partes = [".cabeca", ".corpo", ".braco-esq", ".braco-dir", ".perna-esq", ".perna-dir"]
 
 const mostrarParte = () => {
-    if(erros < partes.length)
+    if(erros <= partes.length)
         document.querySelector(partes[erros]).style.display = "block"
 }
